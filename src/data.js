@@ -1,90 +1,92 @@
-// All content comes from the resume and public GitHub profile. Edit here to update the site.
+// Keep portfolio content in one place so future updates are straightforward.
 export const profile = {
   name: 'Abhinav Bijagare',
+  headline: 'AI Developer & Full-Stack Web Developer',
   email: 'abhinav.bijagare@gmail.com',
   phone: '+91 9820161629',
   phoneHref: 'tel:+919820161629',
   location: 'Navi Mumbai, India',
   github: 'https://github.com/abhinavbijagare',
   linkedin: 'https://www.linkedin.com/in/abhinav-bijagare/',
+  website: 'https://my-portfolio-wheat-delta-30.vercel.app/',
   resume: '/Abhinav_Bijagare_Resume.pdf',
 }
 
 export const skills = [
-  { title: 'Languages', items: ['Python', 'Java', 'HTML', 'CSS'] },
-  { title: 'Databases', items: ['MongoDB'] },
-  { title: 'Backend', items: ['Java Spring Boot', 'RESTful services', 'Unit testing'] },
-  { title: 'AI and data', items: ['Artificial Intelligence', 'Prompt Engineering', 'OpenCV', 'MediaPipe', 'NumPy', 'Data Analysis', 'Data Visualization', 'Tableau'] },
+  { title: 'Programming and web', items: ['Python', 'Java', 'JavaScript', 'React', 'HTML', 'CSS', 'Tailwind CSS'] },
+  { title: 'Backend and databases', items: ['Java Spring Boot', 'REST APIs', 'MongoDB', 'Unit testing'] },
+  { title: 'AI, machine learning and computer vision', items: ['AI-assisted development', 'Prompt Engineering', 'OpenCV', 'MediaPipe', 'NumPy', 'scikit-learn', 'Pandas'] },
   { title: 'IoT and hardware', items: ['Arduino', 'ESP32', 'Soil-moisture sensors'] },
-  { title: 'Tools', items: ['AI-assisted development', 'MS Office', 'Excel'] },
+  { title: 'Tools and analytics', items: ['Git', 'GitHub', 'Jupyter Notebook', 'Tableau', 'Microsoft Excel', 'Framer Motion'] },
 ]
 
 export const projects = [
   {
     name: 'AirCanvas', featured: true, repo: 'https://github.com/abhinavbijagare/AirCanvas',
-    desc: 'A real-time drawing application controlled entirely by hand gestures. Your webcam tracks your hand, so you can draw in the air without touching the screen.',
-    features: ['Real-time hand tracking through the webcam', 'Gesture-based drawing'],
+    desc: 'A real-time computer-vision drawing application that lets users draw in the air with their index finger using a webcam, without touching the screen.',
+    features: ['Live webcam feed and MediaPipe hand tracking', 'Gesture-controlled drawing, colour selection and erasing', 'On-screen status display and adjustable brush thickness'],
     tech: ['Python', 'OpenCV', 'MediaPipe', 'NumPy'],
   },
   {
     name: 'AgriSense', date: 'Sep 2026 – Nov 2026',
-    desc: 'A smart irrigation system built with Arduino/ESP32 that waters automatically when soil moisture drops below a set threshold, with added pesticide detection.',
-    features: ['Automated watering from soil-moisture readings', 'Pesticide detection module', 'Reduced manual watering in the test setup'],
+    desc: 'An IoT-based smart irrigation project that monitors soil moisture and automates watering when the moisture level falls below a set threshold, alongside a pesticide-detection component.',
+    features: ['Soil-moisture monitoring', 'Automatic watering based on sensor readings', 'Pesticide-detection component'],
     tech: ['Arduino', 'ESP32', 'IoT sensors'],
   },
   {
-    name: 'HateSpeechDetection', repo: 'https://github.com/abhinavbijagare/HateSpeechDetection',
-    desc: 'A machine learning project that classifies tweets as hate speech, offensive language or neutral content.',
-    features: ['Three-class text classification'],
-    tech: ['Python', 'Machine learning', 'Jupyter'],
+    name: 'Hate Speech Detection', repo: 'https://github.com/abhinavbijagare/HateSpeechDetection',
+    desc: 'A machine-learning project that classifies tweets into three categories: hate speech, offensive language, or neither.',
+    features: ['Text cleaning and preprocessing', 'CountVectorizer bag-of-words representation', 'Decision-tree classification for three classes'],
+    tech: ['Python', 'scikit-learn', 'Pandas', 'NumPy', 'Jupyter'],
   },
   {
     name: 'StockSphere', date: 'Mar 2025 – May 2025',
-    desc: 'An inventory management application for tracking stock, calculating inventory and supporting logistics operations.',
-    features: ['Stock tracking', 'Inventory calculations'],
+    desc: 'A Python-based inventory management project designed to track stock, calculate inventory and support day-to-day logistics operations.',
+    features: ['Stock tracking', 'Inventory calculations', 'Logistics-focused workflows'],
     tech: ['Python'],
   },
   {
     name: 'NeonHand', repo: 'https://github.com/abhinavbijagare/NeonHand',
-    desc: 'A browser experiment that uses your webcam and hand gestures to control a real-time neon visual.',
-    features: ['Webcam hand-gesture control', 'Runs in the browser'],
-    tech: ['HTML', 'JavaScript'],
+    desc: 'A customized browser experiment exploring hand-gesture control of real-time neon visuals, using webcam tracking and GPU-rendered effects.',
+    features: ['Live hand tracking and gesture interactions', 'Interactive neon effects and visual styles', 'Mouse fallback when camera access is unavailable'],
+    tech: ['JavaScript', 'Three.js', 'MediaPipe', 'WebGL', 'Vite'],
+    credit: 'Customized derivative: the repository documents the original open-source project and credits its creators.',
   },
   {
     name: 'BinBuddy', repo: 'https://github.com/abhinavbijagare/BinBuddy',
-    desc: 'A student project that promotes responsible e-waste recycling by helping users find nearby recycling centres, schedule pickups and learn proper disposal methods.',
-    features: ['Recycling centre discovery', 'Pickup scheduling', 'E-waste disposal guidance'],
-    tech: ['HTML'],
+    desc: 'An e-waste recycling platform concept for educational and corporate institutions, helping users discover recycling centres, arrange pickups and learn responsible disposal.',
+    features: ['Recycling-centre discovery with map support', 'E-waste pickup scheduling', 'Guidance on safe and responsible disposal'],
+    tech: ['HTML', 'CSS', 'JavaScript', 'JSP', 'Leaflet.js', 'OpenStreetMap'],
   },
   {
-    name: 'Campus Bites', date: 'Jul 2024 – Sep 2024',
-    desc: 'A food-ordering application for college students and faculty. Pre-ordering meals cuts waiting time and queues.',
-    features: ['Meal pre-ordering', 'Shorter queues on campus'],
-    tech: ['Application development'],
+    name: 'CampusBites',
+    desc: 'A campus food-ordering application concept for students and faculty. Users can browse a menu and order ahead to reduce queues at college food counters.',
+    features: ['Food menu and cart flow', 'Order-ahead checkout experience', 'Designed for students and faculty'],
+    tech: ['React', 'Framer Motion', 'LocalStorage'],
   },
 ]
 
 export const moreRepos = [
-  { name: 'Movie-Recommender', url: 'https://github.com/abhinavbijagare/Movie-Recommender', note: 'Suggests movies by mood and genre' },
-  { name: 'TextToSpeech', url: 'https://github.com/abhinavbijagare/TextToSpeech', note: 'Python app that converts text into speech' },
+  { name: 'Movie-Recommender', url: 'https://github.com/abhinavbijagare/Movie-Recommender', note: 'Suggests movies by selected genres and preferences' },
+  { name: 'TextToSpeech', url: 'https://github.com/abhinavbijagare/TextToSpeech', note: 'Python project that converts written text into speech' },
 ]
 
 export const experience = {
   role: 'Software Development Engineering (Web) Intern',
   org: 'Gayatri Electrical Corporation, Navi Mumbai',
   date: 'Sep 2025 – Nov 2025',
+  repo: 'https://github.com/abhinavbijagare/gayatrielectricalcorporation',
   points: [
-    'Designed and built a full-stack website covering the company’s services, profile and projects.',
-    'Used AI tools to speed up development, write and refine code, and troubleshoot issues.',
-    'Tested and deployed the site, giving the company an online presence where clients can browse services and send enquiries.',
-    'Built it as a business platform so prospective clients can request work details and start conversations.',
+    'Designed and developed a responsive company website presenting its services, profile and project information.',
+    'Used AI tools to research implementation approaches, refine code and troubleshoot development issues.',
+    'Tested and deployed the website, including contact and enquiry functionality for prospective clients.',
   ],
 }
 
 export const activities = [
-  { title: 'InnoSpark Ideathon', text: 'Took part in an ideathon that called for creative thinking and problem-solving.' },
-  { title: 'Photography and videography', text: 'Documented college events through photos and video.' },
-  { title: 'Academic and technical projects', text: 'Worked in teams on projects, building teamwork, leadership and team-management skills.' },
+  { title: 'InnoSpark Ideathon', text: 'Participated in an ideathon focused on creative thinking, idea development and problem-solving.' },
+  { title: 'Photography and videography', text: 'Documented college activities and events through photography and video.' },
+  { title: 'Team projects and presentations', text: 'Collaborated with peers and developed teamwork, communication, leadership and coordination skills.' },
 ]
 
 export const education = [
@@ -94,8 +96,8 @@ export const education = [
 ]
 
 export const certs = [
-  { title: 'Hewlett Packard Enterprise Software Engineering Job Simulation', by: 'Virtual', date: 'Dec 2026', text: 'Wrote a proposal for a RESTful web service, built a Java Spring Boot server that handles HTTP requests and JSON uploads, and wrote unit tests for it.' },
-  { title: 'Deloitte Australia Data Analytics Job Simulation (Forage)', by: 'Virtual', date: 'Dec 2026', text: 'Analysed data in a forensic technology scenario, built a Tableau dashboard and used Excel to classify data and draw business conclusions.' },
-  { title: 'Full Stack Python Programming', by: 'Coders Technology, Navi Mumbai', date: 'Nov 2026 – Present', text: 'In progress. Building programming fundamentals, problem-solving and hands-on coding practice.' },
-  { title: 'Cyber Security Bootcamp', by: 'DSCI, Virtual', date: 'Nov 2026', text: 'Hands-on training with industry-standard security tools, techniques and practices.' },
+  { title: 'Hewlett Packard Enterprise Software Engineering Job Simulation', by: 'Virtual', date: 'Dec 2026', text: 'Prepared a REST API proposal, built a Java Spring Boot service to handle HTTP requests and JSON data, and practised unit testing.' },
+  { title: 'Deloitte Australia Data Analytics Job Simulation (Forage)', by: 'Virtual', date: 'Dec 2026', text: 'Worked through a data-analytics scenario, explored data in Excel and built a Tableau dashboard to communicate findings.' },
+  { title: 'Full Stack Python Programming', by: 'Coders Technology, Navi Mumbai', date: 'Nov 2026 – Present', text: 'In progress, strengthening programming fundamentals, problem-solving and hands-on Python development.' },
+  { title: 'Cyber Security Bootcamp', by: 'DSCI, Virtual', date: 'Nov 2026', text: 'Explored cybersecurity fundamentals, security tools, techniques and practical security practices.' },
 ]
