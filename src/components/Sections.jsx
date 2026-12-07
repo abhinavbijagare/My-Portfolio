@@ -19,12 +19,12 @@ export function About() {
     <Section id="about" title="About me">
       <div className="grid gap-10 md:grid-cols-5">
         <div className="space-y-5 text-lg leading-relaxed md:col-span-3">
-          <p>I’m an Information Technology student at Saraswati College of Engineering, Kharghar (B.E., 2023–2028). I like building things that make everyday tasks simpler, from AI-powered apps to websites and sensor-based IoT systems.</p>
-          <p>In late 2025 I interned as a web developer at Gayatri Electrical Corporation, where I built and deployed the company’s website using AI-assisted development. I’m now taking a Full Stack Python Programming course to strengthen my fundamentals.</p>
-          <p>I’m a fast learner and I’m looking for internships and entry-level roles where I can keep building and learning on a real team.</p>
+          <p>I’m pursuing a B.E. in Information Technology at Saraswati College of Engineering, Kharghar (2023–2028). I enjoy building useful software and exploring how AI tools can support research, problem-solving and development.</p>
+          <p>My hands-on work spans Python applications, full-stack web experiences, computer vision and sensor-based IoT projects. I’m a fast learner who likes understanding a problem, experimenting with ideas and improving the result through practical development.</p>
+          <p>I completed a web development internship at Gayatri Electrical Corporation, where I helped design, build and deploy the company website. I’m continuing to strengthen my skills in Python, Java, web development and software engineering.</p>
         </div>
         <ul className="space-y-4 md:col-span-2">
-          {[[GraduationCap, 'B.E. Information Technology, 2023–2028'], [Lightbulb, 'AI, full-stack web and IoT projects'], [Users, 'Team projects and an ideathon'], [Camera, 'Photography and videography for college events']].map(([I, t]) => (
+          {[[GraduationCap, 'B.E. Information Technology, 2023–2028'], [Lightbulb, 'AI-assisted apps, full-stack web and IoT projects'], [Users, 'Team projects, collaboration and ideathons'], [Camera, 'Photography and videography for college events']].map(([I, t]) => (
             <li key={t} className="flex items-start gap-3 rounded-xl border border-line bg-card p-4"><I size={20} className="mt-0.5 shrink-0 text-accent" /><span>{t}</span></li>
           ))}
         </ul>
@@ -35,7 +35,7 @@ export function About() {
 
 export function Skills() {
   return (
-    <Section id="skills" title="Technical skills" intro="Technologies I have used in my projects, internship and coursework.">
+    <Section id="skills" title="Technical skills" intro="Technologies and tools I have applied across hands-on projects, internship work and coursework.">
       <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((g) => (
           <div key={g.title}>
@@ -58,6 +58,7 @@ function Project({ p }) {
       </div>
       {p.date && <p className="mt-1 text-sm text-muted">{p.date}</p>}
       <p className="mt-3 text-muted">{p.desc}</p>
+      {p.credit && <p className="mt-3 border-l-2 border-accent/50 pl-3 text-xs leading-relaxed text-muted">{p.credit}</p>}
       <ul className="mt-4 list-disc space-y-1 pl-5 text-sm marker:text-accent">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
       <ul className="mt-auto flex flex-wrap gap-2 pt-5">{p.tech.map((t) => <Chip key={t}>{t}</Chip>)}</ul>
     </motion.article>
@@ -66,10 +67,10 @@ function Project({ p }) {
 
 export function Projects() {
   return (
-    <Section id="projects" title="Projects" intro="Hardware, machine learning, computer vision and web projects. Cards with an arrow link to the source on GitHub.">
+    <Section id="projects" title="Projects" intro="A selection of academic and independent work across computer vision, machine learning, web development and IoT. Public source-code links are included where available.">
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{projects.map((p) => <Project key={p.name} p={p} />)}</div>
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        <span className="text-muted">Also on GitHub:</span>
+        <span className="text-muted">More repositories:</span>
         {moreRepos.map((r) => (
           <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 hover:text-accent" title={r.note}>{r.name}</a>
         ))}
@@ -87,6 +88,7 @@ export function Experience() {
           <h3 className="text-xl font-bold">{experience.role}</h3>
           <p className="text-muted">{experience.org} · {experience.date}</p>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-accent">{experience.points.map((x) => <li key={x}>{x}</li>)}</ul>
+          {experience.repo && <a href={experience.repo} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"><Github size={16} />View related repository <ArrowUpRight size={15} /></a>}
         </div>
         <ul className="space-y-5 lg:col-span-2">
           {activities.map((a) => (
