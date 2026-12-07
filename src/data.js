@@ -1,3 +1,4 @@
+
 // Keep portfolio content in one place so future updates are straightforward.
 export const profile = {
   name: 'Abhinav Bijagare',
@@ -22,50 +23,53 @@ export const skills = [
 
 export const projects = [
   {
-<<<<<<< HEAD
-    name: 'AirCanvas', featured: true, repo: 'https://github.com/abhinavbijagare/AirCanvas',
-    desc: 'A real-time computer-vision drawing application that lets users draw in the air with their index finger using a webcam, without touching the screen.',
-    features: ['Live webcam feed and MediaPipe hand tracking', 'Gesture-controlled drawing, colour selection and erasing', 'On-screen status display and adjustable brush thickness'],
-=======
-    name: 'Living ASCII Portrait', featured: true, repo: 'https://github.com/abhinavbijagare/living-ascii-portrait',
+    name: 'Living ASCII Portrait',
+    featured: true,
+    repo: 'https://github.com/abhinavbijagare/living-ascii-portrait',
     desc: 'A browser-based ASCII portrait maker that converts photos into animated, downloadable ASCII art.',
     features: ['Photo-to-ASCII conversion', 'Animated portrait effects', 'Downloadable ASCII artwork'],
     tech: ['HTML', 'CSS', 'JavaScript'],
   },
   {
-    name: 'AirCanvas', repo: 'https://github.com/abhinavbijagare/AirCanvas',
-    desc: 'A real-time drawing application controlled entirely by hand gestures. Your webcam tracks your hand, so you can draw in the air without touching the screen.',
-    features: ['Real-time hand tracking through the webcam', 'Gesture-based drawing'],
->>>>>>> 8b97913 (Update portfolio projects and resume)
+    name: 'AirCanvas',
+    featured: true,
+    repo: 'https://github.com/abhinavbijagare/AirCanvas',
+    desc: 'A real-time computer-vision drawing application that lets users draw in the air with their index finger using a webcam, without touching the screen.',
+    features: ['Live webcam feed and MediaPipe hand tracking', 'Gesture-controlled drawing, colour selection and erasing', 'On-screen status display and adjustable brush thickness'],
     tech: ['Python', 'OpenCV', 'MediaPipe', 'NumPy'],
   },
   {
-    name: 'AgriSense', date: 'Sep 2026 – Nov 2026',
+    name: 'AgriSense',
+    date: 'Sep 2026 – Nov 2026',
     desc: 'An IoT-based smart irrigation project that monitors soil moisture and automates watering when the moisture level falls below a set threshold, alongside a pesticide-detection component.',
     features: ['Soil-moisture monitoring', 'Automatic watering based on sensor readings', 'Pesticide-detection component'],
     tech: ['Arduino', 'ESP32', 'IoT sensors'],
   },
   {
-    name: 'Hate Speech Detection', repo: 'https://github.com/abhinavbijagare/HateSpeechDetection',
+    name: 'Hate Speech Detection',
+    repo: 'https://github.com/abhinavbijagare/HateSpeechDetection',
     desc: 'A machine-learning project that classifies tweets into three categories: hate speech, offensive language, or neither.',
     features: ['Text cleaning and preprocessing', 'CountVectorizer bag-of-words representation', 'Decision-tree classification for three classes'],
     tech: ['Python', 'scikit-learn', 'Pandas', 'NumPy', 'Jupyter'],
   },
   {
-    name: 'StockSphere', date: 'Mar 2025 – May 2025',
+    name: 'StockSphere',
+    date: 'Mar 2025 – May 2025',
     desc: 'A Python-based inventory management project designed to track stock, calculate inventory and support day-to-day logistics operations.',
     features: ['Stock tracking', 'Inventory calculations', 'Logistics-focused workflows'],
     tech: ['Python'],
   },
   {
-    name: 'NeonHand', repo: 'https://github.com/abhinavbijagare/NeonHand',
+    name: 'NeonHand',
+    repo: 'https://github.com/abhinavbijagare/NeonHand',
     desc: 'A customized browser experiment exploring hand-gesture control of real-time neon visuals, using webcam tracking and GPU-rendered effects.',
     features: ['Live hand tracking and gesture interactions', 'Interactive neon effects and visual styles', 'Mouse fallback when camera access is unavailable'],
     tech: ['JavaScript', 'Three.js', 'MediaPipe', 'WebGL', 'Vite'],
     credit: 'Customized derivative: the repository documents the original open-source project and credits its creators.',
   },
   {
-    name: 'BinBuddy', repo: 'https://github.com/abhinavbijagare/BinBuddy',
+    name: 'BinBuddy',
+    repo: 'https://github.com/abhinavbijagare/BinBuddy',
     desc: 'An e-waste recycling platform concept for educational and corporate institutions, helping users discover recycling centres, arrange pickups and learn responsible disposal.',
     features: ['Recycling-centre discovery with map support', 'E-waste pickup scheduling', 'Guidance on safe and responsible disposal'],
     tech: ['HTML', 'CSS', 'JavaScript', 'JSP', 'Leaflet.js', 'OpenStreetMap'],
