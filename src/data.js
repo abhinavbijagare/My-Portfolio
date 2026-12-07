@@ -65,7 +65,6 @@ export const projects = [
     desc: 'A customized browser experiment exploring hand-gesture control of real-time neon visuals, using webcam tracking and GPU-rendered effects.',
     features: ['Live hand tracking and gesture interactions', 'Interactive neon effects and visual styles', 'Mouse fallback when camera access is unavailable'],
     tech: ['JavaScript', 'Three.js', 'MediaPipe', 'WebGL', 'Vite'],
-    credit: 'Customized derivative: the repository documents the original open-source project and credits its creators.',
   },
   {
     name: 'BinBuddy',
