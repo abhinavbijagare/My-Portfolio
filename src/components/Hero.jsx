@@ -16,14 +16,19 @@ export default function Hero() {
       <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.12 }}
         className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl flex-col justify-center px-5 py-20">
         <motion.p variants={item} className="mb-5 text-sm font-medium text-muted">
-          IT engineering student · {profile.location}
+          B.E. Information Technology · {profile.location}
         </motion.p>
         <motion.h1 variants={item} className="text-[clamp(3rem,10vw,7rem)] font-extrabold leading-[0.92] tracking-tight">
           Abhinav<br />Bijagare
         </motion.h1>
-        <motion.p variants={item} className="mt-8 max-w-xl text-lg text-muted sm:text-xl">
-          I build AI-powered applications, full-stack websites and sensor-based IoT projects with Python, Java and MongoDB.
-          Looking for internships and entry-level software roles.
+        <motion.p variants={item} className="mt-6 text-xl font-semibold text-accent sm:text-2xl">
+          {profile.headline}
+        </motion.p>
+        <motion.p variants={item} className="mt-4 max-w-xl text-lg text-muted sm:text-xl">
+          I build practical software across AI-assisted development, full-stack web, computer vision and IoT. I enjoy turning ideas into working applications with Python, Java and modern web technologies, learning quickly and improving each solution through hands-on work.
+        </motion.p>
+        <motion.p variants={item} className="mt-4 text-sm font-medium text-muted">
+          Open to internships, project collaborations and entry-level software opportunities.
         </motion.p>
         <motion.div variants={item} className="mt-9 flex flex-wrap gap-3">
           <a href="#projects" className={`${btn} bg-accent text-bg hover:opacity-90`}>Explore my work</a>
