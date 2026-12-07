@@ -1,4 +1,5 @@
+
 User-agent: *
 Allow: /
 
-Sitemap: https://my-portfolio-wheat-delta-30.vercel.app/sitemap.xml
+Sitemap: https://abhinavbijagare.vercel.app/sitemap.xml
