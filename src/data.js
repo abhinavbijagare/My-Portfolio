@@ -22,9 +22,21 @@ export const skills = [
 
 export const projects = [
   {
+<<<<<<< HEAD
     name: 'AirCanvas', featured: true, repo: 'https://github.com/abhinavbijagare/AirCanvas',
     desc: 'A real-time computer-vision drawing application that lets users draw in the air with their index finger using a webcam, without touching the screen.',
     features: ['Live webcam feed and MediaPipe hand tracking', 'Gesture-controlled drawing, colour selection and erasing', 'On-screen status display and adjustable brush thickness'],
+=======
+    name: 'Living ASCII Portrait', featured: true, repo: 'https://github.com/abhinavbijagare/living-ascii-portrait',
+    desc: 'A browser-based ASCII portrait maker that converts photos into animated, downloadable ASCII art.',
+    features: ['Photo-to-ASCII conversion', 'Animated portrait effects', 'Downloadable ASCII artwork'],
+    tech: ['HTML', 'CSS', 'JavaScript'],
+  },
+  {
+    name: 'AirCanvas', repo: 'https://github.com/abhinavbijagare/AirCanvas',
+    desc: 'A real-time drawing application controlled entirely by hand gestures. Your webcam tracks your hand, so you can draw in the air without touching the screen.',
+    features: ['Real-time hand tracking through the webcam', 'Gesture-based drawing'],
+>>>>>>> 8b97913 (Update portfolio projects and resume)
     tech: ['Python', 'OpenCV', 'MediaPipe', 'NumPy'],
   },
   {
