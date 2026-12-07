@@ -50,31 +50,79 @@ export function Skills() {
 
 function Project({ p }) {
   return (
-    <motion.article layout whileHover={{ y: -4 }}
-      className={`flex flex-col rounded-2xl border border-line bg-card p-6 ${p.featured ? 'md:col-span-2 lg:col-span-2 lg:p-8' : ''}`}>
-      <div className="flex items-start justify-between gap-3">
-        <h3 className={`font-bold ${p.featured ? 'text-3xl' : 'text-xl'}`}>{p.name}</h3>
-        {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={`${p.name} on GitHub`} className="text-muted hover:text-accent"><ArrowUpRight /></a>}
+    <motion.article
+      layout
+      whileHover={{ y: -4 }}
+      className="flex h-full min-w-0 flex-col rounded-2xl border border-line bg-card p-6 transition-shadow hover:shadow-lg hover:shadow-accent/5"
+    >
+      <div className="flex min-h-14 items-start justify-between gap-3">
+        <h3 className="min-w-0 text-xl font-bold leading-tight tracking-tight">{p.name}</h3>
+        {p.repo && (
+          <a
+            href={p.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${p.name} on GitHub`}
+            className="mt-0.5 shrink-0 text-muted transition-colors hover:text-accent"
+          >
+            <ArrowUpRight size={20} />
+          </a>
+        )}
       </div>
-      {p.date && <p className="mt-1 text-sm text-muted">{p.date}</p>}
-      <p className="mt-3 text-muted">{p.desc}</p>
-      {p.credit && <p className="mt-3 border-l-2 border-accent/50 pl-3 text-xs leading-relaxed text-muted">{p.credit}</p>}
-      <ul className="mt-4 list-disc space-y-1 pl-5 text-sm marker:text-accent">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
-      <ul className="mt-auto flex flex-wrap gap-2 pt-5">{p.tech.map((t) => <Chip key={t}>{t}</Chip>)}</ul>
+
+      <p className="mt-2 min-h-5 text-sm text-muted">{p.date || '\u00a0'}</p>
+      <p className="mt-3 flex-1 text-sm leading-6 text-muted">{p.desc}</p>
+
+      {p.credit && (
+        <p className="mt-3 border-l-2 border-accent/50 pl-3 text-xs leading-relaxed text-muted">
+          {p.credit}
+        </p>
+      )}
+
+      <ul className="mt-4 list-disc space-y-1 pl-5 text-sm leading-6 marker:text-accent">
+        {p.features.map((f) => <li key={f}>{f}</li>)}
+      </ul>
+
+      <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+        {p.tech.map((t) => <Chip key={t}>{t}</Chip>)}
+      </ul>
     </motion.article>
   )
 }
 
 export function Projects() {
   return (
-    <Section id="projects" title="Projects" intro="A selection of academic and independent work across computer vision, machine learning, web development and IoT. Public source-code links are included where available.">
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{projects.map((p) => <Project key={p.name} p={p} />)}</div>
+    <Section
+      id="projects"
+      title="Projects"
+      intro="A selection of academic and independent work across computer vision, machine learning, web development and IoT. Public source-code links are included where available."
+    >
+      <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {projects.map((p) => <Project key={p.name} p={p} />)}
+      </div>
+
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
         <span className="text-muted">More repositories:</span>
         {moreRepos.map((r) => (
-          <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer" className="underline decoration-line underline-offset-4 hover:text-accent" title={r.note}>{r.name}</a>
+          <a
+            key={r.name}
+            href={r.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-line underline-offset-4 hover:text-accent"
+            title={r.note}
+          >
+            {r.name}
+          </a>
         ))}
-        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-2 font-semibold text-accent"><Github size={16} />View all repositories</a>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 font-semibold text-accent sm:ml-auto"
+        >
+          <Github size={16} />View all repositories
+        </a>
       </div>
     </Section>
   )
