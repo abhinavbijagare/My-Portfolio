@@ -22,23 +22,23 @@ const check = (v) => {
   return e
 }
 
-const box = (bad) => `w-full rounded-xl border bg-card px-4 py-3 pr-10 outline-none transition focus:ring-4 focus:ring-accent/20 ${bad ? 'border-red-500' : 'border-line focus:border-accent'}`
+const box = (bad) => `field pr-11 ${bad ? '!border-bad' : ''}`
 
 function Field({ id, label, error, ok, hint, children }) {
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-sm font-medium">{label}</label>
+        <label htmlFor={id} className="label">{label}</label>
         {hint}
       </div>
       <div className="relative">
         {children}
         <AnimatePresence>
-          {ok && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute right-3 top-3.5 text-emerald-600 dark:text-emerald-400"><Check size={18} aria-label="Looks good" /></motion.span>}
+          {ok && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute right-3 top-[9px] grid h-[26px] w-[26px] place-items-center rounded-full bg-green text-ink"><Check size={15} aria-label="Looks good" /></motion.span>}
         </AnimatePresence>
       </div>
       <AnimatePresence>
-        {error && <motion.p id={`${id}-e`} role="alert" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-1 text-sm text-red-600 dark:text-red-400">{error}</motion.p>}
+        {error && <motion.p id={`${id}-e`} role="alert" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-1.5 flex items-center gap-2 text-sm"><span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-bad" />{error}</motion.p>}
       </AnimatePresence>
     </div>
   )
@@ -117,37 +117,37 @@ export default function Contact() {
       <div className="grid gap-10 md:grid-cols-5">
         <ul className="space-y-3 md:col-span-2">
           {rows.map(([Icon, label, href, key]) => (
-            <li key={key} className="flex items-center gap-2 rounded-xl border border-line bg-card p-2 pl-4 transition hover:border-accent">
-              <a href={href} className="flex min-w-0 flex-1 items-center gap-3 py-1.5 hover:text-accent"><Icon size={20} className="shrink-0" /><span className="truncate">{label}</span></a>
-              <button type="button" onClick={() => copy(label, key)} aria-label={`Copy ${key}`} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-line/50 hover:text-accent">
+            <li key={key} className="card flex items-center gap-2 !rounded-full !p-1.5 !pl-5 transition-colors hover:border-ink">
+              <a href={href} className="flex min-w-0 flex-1 items-center gap-3 py-1.5"><Icon size={20} className="shrink-0" /><span className="truncate">{label}</span></a>
+              <button type="button" onClick={() => copy(label, key)} aria-label={`Copy ${key}`} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-quiet hover:bg-paper hover:text-ink">
                 {copied === key ? <Check size={16} /> : <Copy size={16} />}
               </button>
             </li>
           ))}
           {[[Linkedin, 'LinkedIn', profile.linkedin], [Github, 'GitHub', profile.github]].map(([Icon, label, href]) => (
-            <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-3.5 transition hover:border-accent hover:text-accent"><Icon size={20} />{label}</a></li>
+            <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" className="card flex items-center gap-3 !rounded-full !px-5 !py-3.5 transition-colors hover:border-ink"><Icon size={20} />{label}</a></li>
           ))}
-          <li className="px-1 pt-1 text-sm text-muted" aria-live="polite">{copied && 'Copied to clipboard.'}</li>
+          <li className="note px-1 pt-1 text-quiet" aria-live="polite">{copied && 'Copied to clipboard.'}</li>
         </ul>
 
         <div className="md:col-span-3">
           <AnimatePresence mode="wait">
             {status === 'sent' ? (
               <motion.div key="sent" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} role="status"
-                className="rounded-2xl border border-line bg-card p-8 text-center">
-                <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 16 }} className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent text-bg"><Check /></motion.div>
-                <h3 className="mt-4 text-xl font-bold">Message sent</h3>
-                <p className="mt-1 text-muted">Thank you. I’ll reply to your email soon.</p>
-                <button onClick={reset} className="mt-5 rounded-full border border-line px-5 py-2 text-sm font-semibold hover:border-accent">Send another message</button>
+                className="card p-8 text-center">
+                <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 16 }} className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-green text-ink"><Check /></motion.div>
+                <h3 className="t-sm mt-4">Message sent</h3>
+                <p className="mt-1 text-quiet">Thank you. I’ll reply to your email soon.</p>
+                <button onClick={reset} className="btn-secondary mt-5">Send another message</button>
               </motion.div>
             ) : (
               <motion.form key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-5">
                 <fieldset>
-                  <legend className="mb-2 text-sm font-medium">What is this about? <span className="text-muted">(optional)</span></legend>
+                  <legend className="label mb-3">What is this about? <span className="text-quiet">(optional)</span></legend>
                   <div className="flex flex-wrap gap-2">
                     {TOPICS.map((t) => (
                       <button key={t} type="button" onClick={() => pick(t)} aria-pressed={topic === t}
-                        className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${topic === t ? 'border-accent bg-accent text-bg' : 'border-line text-muted hover:border-accent hover:text-fg'}`}>{t}</button>
+                        className={`label rounded-full border px-4 py-2.5 transition-colors ${topic === t ? 'border-ink bg-ink text-surface' : 'border-line text-ink hover:border-ink'}`}>{t}</button>
                     ))}
                   </div>
                 </fieldset>
@@ -160,24 +160,24 @@ export default function Contact() {
                   </Field>
                 </div>
                 <Field id="message" label="Message" error={show('message')} ok={ok('message')}
-                  hint={<span className="text-xs text-muted" aria-live="off">{words} {words === 1 ? 'word' : 'words'} · {v.message.length} characters</span>}>
+                  hint={<span className="note text-quiet" aria-live="off">{words} {words === 1 ? 'word' : 'words'} · {v.message.length} characters</span>}>
                   <textarea ref={area} id="message" value={v.message} onChange={update('message')} onBlur={blur('message')} rows={5}
                     onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') submit(e) }}
                     placeholder="Write as much as you need. The box grows with your message."
-                    aria-invalid={!!show('message')} aria-describedby={show('message') ? 'message-e' : undefined} className={`${box(show('message'))} min-h-[9rem] resize-none`} />
+                    aria-invalid={!!show('message')} aria-describedby={show('message') ? 'message-e' : undefined} className={`${box(show('message'))} min-h-[9rem] resize-none leading-6`} />
                 </Field>
                 <div className="flex flex-wrap items-center gap-3">
-                  <button type="submit" disabled={status === 'sending'} className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-bg transition hover:opacity-90 disabled:opacity-60">
+                  <button type="submit" disabled={status === 'sending'} className="btn-primary disabled:opacity-60">
                     {status === 'sending' ? <><Loader2 size={16} className="animate-spin" />Sending…</> : <><Send size={16} />Send message</>}
                   </button>
                   {v.message.trim() && (
-                    <button type="button" onClick={() => copy(v.message, 'message')} className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-semibold hover:border-accent">
+                    <button type="button" onClick={() => copy(v.message, 'message')} className="btn-secondary">
                       {copied === 'message' ? <><Check size={16} />Copied</> : <><Copy size={16} />Copy message</>}
                     </button>
                   )}
-                  <span className="text-xs text-muted">Ctrl/Cmd + Enter to send{v.message && ' · Draft saved on this device'}</span>
+                  <span className="note text-quiet">Ctrl/Cmd + Enter to send{v.message && ' · Draft saved on this device'}</span>
                 </div>
-                <p role="status" aria-live="polite" className={`text-sm ${status === 'error' ? 'text-red-600 dark:text-red-400' : 'text-muted'}`}>{note}</p>
+                <p role="status" aria-live="polite" className={`text-sm ${status === 'error' ? 'font-medium text-ink' : 'text-quiet'}`}>{note}</p>
               </motion.form>
             )}
           </AnimatePresence>

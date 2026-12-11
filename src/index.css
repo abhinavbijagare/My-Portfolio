@@ -2,16 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg: 246 245 251; --fg: 20 20 43; --muted: 82 82 112; --card: 255 255 255;
-  --line: 226 225 239; --accent: 91 61 245; --accent2: 8 120 130;
-}
-.dark {
-  --bg: 13 14 31; --fg: 236 235 250; --muted: 168 167 196; --card: 21 22 43;
-  --line: 39 40 69; --accent: 157 140 255; --accent2: 74 222 222;
-}
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { @apply bg-bg text-fg font-sans antialiased; }
-h1, h2, h3 { @apply font-display; }
-:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { @apply bg-paper font-sans text-ink antialiased; font-size: 15px; line-height: 24px; }
+::selection { background: #D7DECA; }
+:focus-visible { outline: 2px solid #171716; outline-offset: 3px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@layer components {
+  /* type scale from DESIGN.md */
+  .t-display { font-size: clamp(3.4rem, 11vw, 9.25rem); font-weight: 850; line-height: 1.02; letter-spacing: -0.05em; }
+  .t-lg { font-size: clamp(2.5rem, 6.5vw, 5.5rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.017em; }
+  .t-md { font-size: clamp(1.75rem, 3.6vw, 3.06rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+  .t-sm { font-size: 1.69rem; font-weight: 500; line-height: 1.22; letter-spacing: -0.033em; }
+  .t-body-lg { font-size: 18px; line-height: 28px; }
+  .label { @apply font-mono; font-size: 13px; font-weight: 500; line-height: 1; }
+  .note { @apply font-mono; font-size: 12px; line-height: 1; }
+
+  /* components from DESIGN.md */
+  .btn { @apply label inline-flex h-11 items-center gap-2 rounded-full px-5 transition-colors; }
+  .btn-primary { @apply btn bg-ink text-surface hover:bg-[#33332f]; }
+  .btn-secondary { @apply btn border border-ink bg-transparent text-ink hover:bg-ink hover:text-surface; }
+  .card { @apply rounded-card border border-line bg-surface p-[30px]; }
+  .tag { @apply font-mono inline-flex items-center rounded-full bg-ink px-2 py-1 text-surface; font-size: 11px; font-weight: 500; line-height: 1; }
+  .tag-line { @apply font-mono inline-flex items-center rounded-full border border-line px-2.5 py-1.5 text-ink; font-size: 11px; font-weight: 500; line-height: 1; }
+  .pill { @apply note inline-flex items-center gap-1.5 rounded px-2 py-1 text-ink; }
+  .field { @apply w-full rounded-lg border border-line bg-surface px-[19px] py-[11px] text-ink outline-none transition-colors placeholder:text-quiet focus:border-ink; }
+}

@@ -2,7 +2,7 @@
 
 **Live website:** https://my-portfolio-wheat-delta-30.vercel.app/
 
-A responsive personal portfolio built with React, Vite, Tailwind CSS, Framer Motion and Lucide React. It presents my education, skills, projects, internship experience, certifications and contact details.
+A responsive personal portfolio built with React, Vite, Tailwind CSS, Framer Motion and Lucide React. The visual system (Archivo + Geist Mono, warm paper palette, annotation chips) is defined in `public/design.md`. It presents my education, skills, projects, internship experience, certifications and contact details.
 
 ## Run locally
 
@@ -18,6 +18,7 @@ Requires Node.js 18+.
 ## Update portfolio content
 
 - Edit `src/data.js` to update profile details, skills, projects, experience, education and certifications.
+- Replace `public/abhinav.webp` to change the hero photo. Use a photo on a plain white background; it is blended into the sage card with `mix-blend-mode: multiply`.
 - Replace `public/Abhinav_Bijagare_Resume.pdf` to update the resume download. Keep the same filename so the existing download button continues to work.
 - Update the canonical URL in `index.html`, `public/robots.txt` and `public/sitemap.xml` whenever the deployed domain changes.
 
@@ -47,7 +48,6 @@ After deployment, submit `https://my-portfolio-wheat-delta-30.vercel.app/sitemap
 
 - [ ] `npm run build` finishes with no errors
 - [ ] Navigation and mobile menu work
-- [ ] Theme toggle switches and persists after reload
 - [ ] Resume download opens the latest PDF
 - [ ] GitHub, LinkedIn and email links open correctly
 - [ ] Project links point to the correct repositories
