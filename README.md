@@ -1,6 +1,6 @@
 # Abhinav Bijagare — Portfolio
 
-**Live website:** https://my-portfolio-wheat-delta-30.vercel.app/
+**Live website:** https://abhinavbijagare.vercel.app/
 
 A responsive personal portfolio built with React, Vite, Tailwind CSS, Framer Motion and Lucide React. The visual system (Archivo + Geist Mono, warm paper palette, annotation chips) is defined in `public/design.md`. It presents my education, skills, projects, internship experience, certifications and contact details.
 
